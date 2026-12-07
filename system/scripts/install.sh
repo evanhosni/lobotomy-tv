@@ -53,6 +53,8 @@ install -m 644 "$CONFIGS/icons/discord.png" \
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 
 say "Wiring the launcher into autostart"
+install -d "$HOME/.local/bin"
+install -m 755 "$REPO_ROOT/system/scripts/lobotomy-tv-session" "$HOME/.local/bin/"
 install -d "$HOME/.config/autostart"
 install -m 644 "$CONFIGS/lobotomy-tv-autostart.desktop" \
   "$HOME/.config/autostart/lobotomy-tv.desktop"

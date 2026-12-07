@@ -1,0 +1,21 @@
+#!/bin/sh
+#
+# Start Lobotomy TV, working around a broken GPU path when there is one.
+#
+# Installed to ~/.local/bin and run by the autostart entry.
+
+# UTM's virgl presents nothing for SDL clients: the window is composited over
+# the desktop, but every frame comes out black. A plain SDL program that only
+# clears the screen reproduces it, so this is the VM's GL stack and not the
+# launcher. Software GL renders correctly and is fast enough for a 2D menu.
+# Real hardware, the Pi included, never takes this branch.
+for vendor in /sys/class/drm/card*/device/vendor; do
+    [ -r "$vendor" ] || continue
+    if [ "$(cat "$vendor")" = "0x1af4" ]; then
+        LIBGL_ALWAYS_SOFTWARE=1
+        export LIBGL_ALWAYS_SOFTWARE
+        break
+    fi
+done
+
+exec lobotomy-tv "$@"
