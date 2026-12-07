@@ -1,8 +1,8 @@
-title: Flex Launcher
+title: Lobotomy TV
 description: A customizable HTPC application launcher and front-end interface
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
-github_username: complexlogic
-repository: complexlogic/flex-launcher
+github_username: evanhosni
+repository: evanhosni/lobotomy-tv
 launcher_version: 2.2
 
 # Build settings

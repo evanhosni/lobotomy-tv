@@ -1,12 +1,12 @@
 # Project info
 cmake_minimum_required(VERSION 3.18)
-project("Flex Launcher" 
+project("Lobotomy TV" 
   LANGUAGES C
   VERSION 2.2
   DESCRIPTION "Customizable HTPC Application Launcher"
-  HOMEPAGE_URL "https://github.com/complexlogic/flex-launcher"
+  HOMEPAGE_URL "https://github.com/evanhosni/lobotomy-tv"
 )
-set(EXECUTABLE_TITLE "flex-launcher")
+set(EXECUTABLE_TITLE "lobotomy-tv")
 set(EXECUTABLE_OUTPUT_PATH "${PROJECT_BINARY_DIR}")
 include_directories(${PROJECT_BINARY_DIR})
 
@@ -156,7 +156,7 @@ if (UNIX)
       set (CPACK_DEBIAN_PACKAGE_ARCHITECTURE "amd64")
     endif ()
     set(CPACK_DEBIAN_PACKAGE_DEPENDS "libsdl2-2.0-0 (>= ${MIN_SDL_VERSION}), libsdl2-image-2.0-0 (>= ${MIN_SDL_IMAGE_VERSION}), libsdl2-ttf-2.0-0 (>= ${MIN_SDL_TTF_VERSION}), libc6 (>= ${MIN_GLIBC_VERSION}), libinih1")
-    set(CPACK_DEBIAN_PACKAGE_MAINTAINER "complexlogic")
+    set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Evan Hosni")
     set(CPACK_DEBIAN_PACKAGE_SECTION "video")
     set(CPACK_DEBIAN_ARCHIVE_TYPE "gnutar")
     set(CPACK_DEBIAN_COMPRESSION_TYPE "gzip")
@@ -204,8 +204,8 @@ if (UNIX)
   configure_file("${PROJECT_SOURCE_DIR}/config/launcher.desktop.in" "${PROJECT_BINARY_DIR}/install/${EXECUTABLE_TITLE}.desktop")
   install(FILES "${PROJECT_BINARY_DIR}/install/${EXECUTABLE_TITLE}.desktop" DESTINATION "${INSTALL_DIR_DESKTOP}")
   set(INSTALL_DIR_ICONS "${CMAKE_INSTALL_PREFIX}/share/icons")
-  install(FILES "${PROJECT_SOURCE_DIR}/docs/flex-launcher.png" DESTINATION "${INSTALL_DIR_ICONS}/hicolor/48x48/apps")
-  install(FILES "${PROJECT_SOURCE_DIR}/docs/flex-launcher.svg" DESTINATION "${INSTALL_DIR_ICONS}/hicolor/scalable/apps")
+  install(FILES "${PROJECT_SOURCE_DIR}/docs/lobotomy-tv.png" DESTINATION "${INSTALL_DIR_ICONS}/hicolor/48x48/apps")
+  install(FILES "${PROJECT_SOURCE_DIR}/docs/lobotomy-tv.svg" DESTINATION "${INSTALL_DIR_ICONS}/hicolor/scalable/apps")
 endif ()
   
 # Set paths for config files
