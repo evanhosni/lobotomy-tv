@@ -45,10 +45,43 @@ The Pi runs Raspberry Pi OS (Trixie base, labwc/Wayland desktop) on arm64. Devel
 happens first in an arm64 Debian 13 "Trixie" VM on an Apple-silicon Mac under UTM, built to
 mirror that desktop as closely as possible. The same repo deploys to both.
 
-## Build
+## Bringing a target up
 
-Dependencies and build steps are in [compilation.md](compilation.md). On a Debian-based
-target, `system/scripts/build.sh` wraps them.
+In order, on a fresh Debian 13 arm64 machine:
+
+```bash
+system/scripts/pi-desktop.sh   # Pi desktop, Chromium, PipeWire, autologin
+system/scripts/build.sh        # build and install lobotomy-tv as a .deb
+system/scripts/install.sh      # Vesktop, config, icons, autostart
+```
+
+The VM itself is built by `system/scripts/vm-create.sh` on the Mac, which installs Debian
+unattended from `preseed.cfg` and leaves the machine reachable over SSH as `ev`.
+
+Dependencies and build steps are in [compilation.md](compilation.md); `build.sh` follows
+them and packages the result with CPack so the install is a .deb apt can remove again.
+
+## Where the VM differs from the Pi
+
+- **Graphics.** UTM's virgl cannot present SDL frames at all — the launcher's window is
+  composited over the desktop but every frame is black, and a twenty-line SDL program that
+  only clears the screen reproduces it. Chromium fails on the same stack for its own
+  reason, refusing to create an ES 3.0 context. `system/scripts/lobotomy-tv-session` forces
+  llvmpipe when it finds a virtio GPU, which fixes both; the Pi never takes that branch, so
+  video decode there still goes through the GPU.
+- **Resolution.** The VM's output follows the UTM window, and at 1280x800 the launcher drops
+  a tile. Size the window to 1920x1080, or run
+  `wlr-randr --output Virtual-1 --custom-mode 1920x1080@60`, to match what the TV will do.
+- **Steam Link.** `steamlink` is a Pi-only package and is not installable in the VM, so that
+  tile is a placeholder until the Pi arrives.
+- **Keyboard.** UTM's scripted key injection does not reach the guest, and `wtype`'s virtual
+  keymap mistranslates keys under XWayland. Write to `/dev/uinput` instead when driving the
+  launcher without a real keyboard.
+
+## Snapshots
+
+The UTM machine carries two restore points: `clean-install` (minimal Debian, SSH, no
+desktop) and `pi-desktop` (the Pi desktop layered on, before Lobotomy TV).
 
 ## Inherited docs
 
