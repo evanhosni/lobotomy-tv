@@ -7,13 +7,19 @@
 # UTM's virgl presents nothing for SDL clients: the window is composited over
 # the desktop, but every frame comes out black. A plain SDL program that only
 # clears the screen reproduces it, so this is the VM's GL stack and not the
-# launcher. Software GL renders correctly and is fast enough for a 2D menu.
-# Real hardware, the Pi included, never takes this branch.
+# launcher. Chromium fails on the same stack for its own reason, refusing to
+# create an ES 3.0 context. Forcing llvmpipe fixes both and is fast enough for
+# a 2D menu. The browser tiles inherit this, which is the point.
+#
+# Real hardware, the Pi included, never takes this branch, so video decode
+# there still goes through the GPU.
 for vendor in /sys/class/drm/card*/device/vendor; do
     [ -r "$vendor" ] || continue
     if [ "$(cat "$vendor")" = "0x1af4" ]; then
         LIBGL_ALWAYS_SOFTWARE=1
-        export LIBGL_ALWAYS_SOFTWARE
+        GALLIUM_DRIVER=llvmpipe
+        MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+        export LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER MESA_LOADER_DRIVER_OVERRIDE
         break
     fi
 done
