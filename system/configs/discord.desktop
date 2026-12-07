@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Discord
+GenericName=Chat Client
+Comment=Discord through Vesktop
+Exec=vesktop
+Icon=discord
+Terminal=false
+Categories=Network;InstantMessaging;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lobotomy TV
+Comment=TV home screen
+Exec=lobotomy-tv
+Icon=lobotomy-tv
+Terminal=false
+X-GNOME-Autostart-enabled=true
